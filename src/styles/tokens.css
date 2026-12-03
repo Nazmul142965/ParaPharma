@@ -1,0 +1,45 @@
+:root {
+  /* Core Solid Pharmacy Palette (#133458 Navy Theme) */
+  --color-primary: #133458;
+  --color-primary-hover: #0d2642;
+  --color-primary-soft: #e6eef6;
+  --color-accent: #1d5d8c;
+  --color-accent-soft: #e8f2fa;
+
+  /* Surfaces & Canvas */
+  --color-bg: #f3f6fa;
+  --color-surface: #ffffff;
+  --color-surface-muted: #e9eff5;
+
+  /* Typography */
+  --color-ink: #0f172a;
+  --color-ink-muted: #475569;
+
+  /* Borders */
+  --color-border: #cbd6e2;
+  --color-border-strong: #94a3b8;
+
+  /* Semantic Status Colors */
+  --color-success: #047857;
+  --color-success-soft: #ecfdf5;
+  --color-warning: #b45309;
+  --color-warning-soft: #fffbeb;
+  --color-warning-border: #f59e0b;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fef2f2;
+
+  /* Typography Scale */
+  --font-sans: 'Inter', 'Noto Sans Bengali', system-ui, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Radii & Spacing */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 9999px;
+
+  /* Subtle solid shadows (zero gradients) */
+  --shadow-sm: 0 1px 2px rgba(19, 52, 88, 0.06);
+  --shadow-md: 0 4px 12px rgba(19, 52, 88, 0.09);
+}
