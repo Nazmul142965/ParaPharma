@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PRODUCT_VARIANTS, PRODUCTS } from '../data/catalog';
-import { searchCatalog } from '../utils/search';
-import { appReducer, createInitialState } from '../store/appReducer';
+import { searchCatalog } from '../domain/rules';
+import { appReducer, createInitialState } from '../state';
 
 describe('Multilingual catalog search and clinical safety disambiguation', () => {
   it('matches English brand and generic queries', () => {

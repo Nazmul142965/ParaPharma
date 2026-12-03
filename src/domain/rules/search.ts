@@ -1,4 +1,5 @@
-import type { Product, ProductVariant } from '../types/domain';
+import type { Product, ProductVariant } from '../models';
+import { isExcludedProduct } from './fulfillment';
 
 export interface EligibleSearchMatch {
   product: Product;
@@ -64,13 +65,6 @@ function getVariantFields(variant: ProductVariant): string[] {
     variant.dosageForm,
     ...variant.aliases,
   ];
-}
-
-function isExcludedProduct(product: Product): boolean {
-  return (
-    product.eligibility === 'excluded_cold_chain' ||
-    product.eligibility === 'excluded_controlled'
-  );
 }
 
 export function searchCatalog(

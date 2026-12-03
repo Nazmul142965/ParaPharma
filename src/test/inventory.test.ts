@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { getProductById, getVariantById } from '../data/catalog';
 import { getAreaById } from '../data/shops';
-import { appReducer, createInitialState } from '../store/appReducer';
+import { appReducer, createInitialState } from '../state';
 import {
   SIMULATED_RIDER_FEE_BDT,
   STALE_THRESHOLD_MS,
@@ -13,7 +13,7 @@ import {
   getAvailableUnits,
   isBatchExpired,
   isListingStale,
-} from '../utils/inventory';
+} from '../domain/rules';
 
 const FIXED_NOW_MS = Date.UTC(2026, 2, 10, 12, 0, 0);
 

@@ -4,8 +4,8 @@ import type {
   OnlineOrder,
   Shop,
   StockBatch,
-} from '../types/domain';
-import { toUtcYmd } from '../utils/format';
+} from '../domain/models';
+import { toUtcYmd } from '../shared/lib/format';
 
 const MIN_MS = 60 * 1000;
 const HOUR_MS = 60 * MIN_MS;

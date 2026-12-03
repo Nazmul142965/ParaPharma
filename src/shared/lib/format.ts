@@ -1,4 +1,4 @@
-import type { OnlineOrderStatus } from '../types/domain';
+import type { OnlineOrderStatus } from '../../domain/models';
 
 export function toUtcYmd(ms: number): string {
   return new Date(ms).toISOString().slice(0, 10);

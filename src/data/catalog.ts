@@ -1,4 +1,4 @@
-import type { Product, ProductVariant } from '../types/domain';
+import type { Product, ProductVariant } from '../domain/models';
 
 export const PRODUCTS: Product[] = [
   {
