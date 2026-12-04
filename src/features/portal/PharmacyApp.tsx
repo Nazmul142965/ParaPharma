@@ -1,5 +1,8 @@
 import {
   ArrowLeftRight,
+  BarChart3,
+  ScanLine,
+  Truck,
   BadgeCheck,
   Boxes,
   ClipboardList,
@@ -26,6 +29,9 @@ import { OrderDetailPage } from './pages/OrderDetailPage';
 import { OrdersPage } from './pages/OrdersPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { ReceiveStockPage } from './pages/ReceiveStockPage';
+import { ReorderPage } from './pages/ReorderPage';
+import { RevenuePage } from './pages/RevenuePage';
+import { ScanInvoicePage } from './pages/ScanInvoicePage';
 import { VerificationPage } from './pages/VerificationPage';
 
 interface NavItem { to: string; label: string; icon: LucideIcon; key: string; count?: number }
@@ -37,6 +43,9 @@ function resolve(route: Route) {
     case 'orders': return id ? <OrderDetailPage orderId={id} /> : <OrdersPage />;
     case 'inventory': return <InventoryPage />;
     case 'receive': return <ReceiveStockPage />;
+    case 'scan': return <ScanInvoicePage />;
+    case 'reorder': return <ReorderPage />;
+    case 'revenue': return <RevenuePage />;
     case 'counter-sale': return <CounterSalePage />;
     case 'invoices': return <InvoicesPage />;
     case 'profile': return <ProfilePage />;
@@ -56,7 +65,10 @@ export function PharmacyApp({ route }: { route: Route }) {
   const groups: Array<{ title: string; items: NavItem[] }> = [
     {
       title: 'Overview',
-      items: [{ key: '', to: paths.pharmacy.dashboard, label: 'Dashboard', icon: LayoutDashboard }],
+      items: [
+        { key: '', to: paths.pharmacy.dashboard, label: 'Dashboard', icon: LayoutDashboard },
+        { key: 'revenue', to: paths.pharmacy.revenue, label: 'Revenue', icon: BarChart3 },
+      ],
     },
     {
       title: 'Sales',
@@ -70,7 +82,9 @@ export function PharmacyApp({ route }: { route: Route }) {
       title: 'Stock',
       items: [
         { key: 'inventory', to: paths.pharmacy.inventory, label: 'Inventory', icon: Boxes },
-        { key: 'receive', to: paths.pharmacy.receive, label: 'Receive stock', icon: PackagePlus },
+        { key: 'scan', to: paths.pharmacy.scan, label: 'Scan invoice (OCR)', icon: ScanLine },
+        { key: 'receive', to: paths.pharmacy.receive, label: 'Receive manually', icon: PackagePlus },
+        { key: 'reorder', to: paths.pharmacy.reorder, label: 'Reorder', icon: Truck },
       ],
     },
     {
@@ -120,6 +134,9 @@ export function PharmacyApp({ route }: { route: Route }) {
         <div className="p-sidebar-foot">
           <button className="p-nav-link" onClick={() => go(paths.home)}>
             <ArrowLeftRight size={17} /> Switch to customer app
+          </button>
+          <button className="p-nav-link" onClick={() => go(paths.admin.overview)}>
+            <ArrowLeftRight size={17} /> System admin (demo)
           </button>
         </div>
       </aside>

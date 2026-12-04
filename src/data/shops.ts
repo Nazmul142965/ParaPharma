@@ -6,6 +6,7 @@ import type {
   StockBatch,
 } from '../domain/models';
 import { toUtcYmd } from '../shared/lib/format';
+import { getVariantById } from './catalog';
 
 const MIN_MS = 60 * 1000;
 const HOUR_MS = 60 * MIN_MS;
@@ -944,7 +945,44 @@ export function createInitialSeedData(nowMs: number = Date.now()): {
   return {
     shops,
     batches,
-    counterInvoices: [],
+    counterInvoices: createSalesHistory(shops, nowMs),
     orders: [],
   };
+}
+
+/**
+ * Past week of counter sales so the revenue board has something to show.
+ * Historical records only: stock levels above already reflect them.
+ * Deterministic so the demo looks the same every reset.
+ */
+function createSalesHistory(shops: Shop[], nowMs: number): CounterInvoice[] {
+  const out: CounterInvoice[] = [];
+  let seed = 7;
+  const rand = () => {
+    seed = (seed * 9301 + 49297) % 233280;
+    return seed / 233280;
+  };
+  for (const shop of shops.filter((s) => s.verified)) {
+    const variantIds = Object.keys(shop.pricing);
+    for (let day = 7; day >= 1; day--) {
+      const count = 2 + Math.floor(rand() * 4);
+      for (let k = 0; k < count; k++) {
+        const pricing = shop.pricing[variantIds[Math.floor(rand() * variantIds.length)]];
+        const strips = 1 + Math.floor(rand() * 3);
+        const issuedAt = new Date(nowMs - day * DAY_MS + (9 + k * 2) * HOUR_MS).toISOString();
+        out.push({
+          id: `cinv-hist-${shop.id}-${day}-${k}`,
+          invoiceNumber: `CINV-H${day}${k}-${shop.id.slice(-1).toUpperCase()}`,
+          shopId: shop.id,
+          variantId: pricing.variantId,
+          unitType: 'strip',
+          quantity: strips,
+          totalUnits: strips * (getVariantById(pricing.variantId)?.unitsPerStrip ?? 1),
+          totalAmountBdt: Math.round(pricing.stripPriceBdt * strips * 100) / 100,
+          issuedAt,
+        });
+      }
+    }
+  }
+  return out.sort((a, b) => b.issuedAt.localeCompare(a.issuedAt));
 }

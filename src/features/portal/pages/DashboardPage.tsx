@@ -1,5 +1,7 @@
 import { AlertTriangle, Boxes, CalendarClock, ClipboardList, PackagePlus, RefreshCw, Receipt, ShoppingCart } from 'lucide-react';
 import { navigate, paths } from '../../../app/router';
+import { getVariantById } from '../../../data/catalog';
+import { isBatchExpired } from '../../../domain/rules';
 import { toUtcYmd } from '../../../shared/lib/format';
 import { formatRelativeAge } from '../../../shared/lib/format';
 import { Alert, Button, Card, CardHeader, EmptyState, PageHeader, Stat } from '../../../shared/ui';
@@ -22,6 +24,11 @@ export function DashboardPage() {
   const soon = toUtcYmd(nowMs + 30 * 86400000);
   const expiringSoon = inventory.filter((r) => r.earliestExpiry && r.earliestExpiry <= soon).length;
   const stale = selectIsShopStale(state, shop.id);
+  const soon60 = toUtcYmd(nowMs + 60 * 86400000);
+  const expiringBatches = state.batches
+    .filter((b) => b.shopId === shop.id && !isBatchExpired(b.expiryDate, nowMs) && b.expiryDate <= soon60 && b.totalUnits > 0)
+    .sort((a, b) => a.expiryDate.localeCompare(b.expiryDate))
+    .slice(0, 5);
   const counterCount = selectPortalCounterInvoices(state).length;
 
   return (
@@ -75,6 +82,22 @@ export function DashboardPage() {
             [...newOrders, ...inProgress].slice(0, 6).map((o) => <OrderRow key={o.id} order={o} nowMs={nowMs} />)
           )}
         </Card>
+
+        {expiringBatches.length > 0 && (
+          <Card>
+            <CardHeader title="Expiring within 60 days" subtitle="Sell these first, or return them to the distributor" action={<Button size="sm" variant="ghost" onClick={() => navigate(paths.pharmacy.inventory)}>Inventory</Button>} />
+            {expiringBatches.map((b) => (
+              <div key={b.id} className="list-row">
+                <CalendarClock size={18} color="var(--c-warning)" />
+                <div className="grow">
+                  <strong>{getVariantById(b.variantId)?.displayName}</strong>
+                  <div className="subtle">Batch {b.batchNumber} · {b.totalUnits - b.reservedUnits} units left</div>
+                </div>
+                <span className="badge badge-warning">Expires {b.expiryDate}</span>
+              </div>
+            ))}
+          </Card>
+        )}
 
         {outOfStock > 0 && (
           <Alert tone="info" title={`${outOfStock} item${outOfStock > 1 ? 's are' : ' is'} out of stock`} action={<Button size="sm" variant="secondary" icon={AlertTriangle} onClick={() => navigate(paths.pharmacy.inventory)}>View inventory</Button>}>

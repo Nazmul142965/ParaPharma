@@ -4,6 +4,7 @@ import { navigate, paths } from '../../../app/router';
 import { PRODUCT_VARIANTS, PRODUCTS } from '../../../data/catalog';
 import { searchCatalog } from '../../../domain/rules';
 import { Alert, Card, EmptyState, PageHeader } from '../../../shared/ui';
+import { PrescriptionScan } from '../components/PrescriptionScan';
 import { ProductCard } from '../components/ProductCard';
 
 export function SearchPage({ query }: { query: string }) {
@@ -38,6 +39,7 @@ export function SearchPage({ query }: { query: string }) {
       </form>
 
       <div className="stack" style={{ marginTop: 24 }}>
+        {!hasQuery && <PrescriptionScan />}
         {result.excludedMatches.length > 0 && (
           <Alert tone="warning" title="Not available on ParaPharma">
             {result.excludedMatches.map((m) => (

@@ -5,6 +5,7 @@ import type {
   DeclineOrderPayload,
   IssueCounterInvoicePayload,
   PlaceOrderPayload,
+  PlacePurchaseOrderPayload,
   PortalMode,
   PortalTab,
   ReceiveStockBatchPayload,
@@ -63,6 +64,9 @@ export function useAppActions() {
         dispatch({ type: 'SET_SHOP_VERIFICATION_STATUS', payload }),
       updateShopProfile: (payload: UpdateShopProfilePayload) =>
         dispatch({ type: 'UPDATE_SHOP_PROFILE', payload }),
+      // procurement
+      placePurchaseOrder: (payload: PlacePurchaseOrderPayload) => dispatch({ type: 'PLACE_PURCHASE_ORDER', payload }),
+      markPurchaseDelivered: (poId: string) => dispatch({ type: 'MARK_PURCHASE_DELIVERED', poId }),
       // inventory
       receiveStockBatch: (payload: ReceiveStockBatchPayload) =>
         dispatch({ type: 'RECEIVE_STOCK_BATCH', payload }),

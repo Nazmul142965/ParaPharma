@@ -2,7 +2,9 @@ import type {
   CounterInvoice,
   FulfillmentMethod,
   OnlineOrder,
+  PurchaseOrder,
   PackUnitType,
+  PurchaseOrderLine,
   Shop,
   SortMode,
   StockBatch,
@@ -51,6 +53,7 @@ export interface DomainData {
   batches: StockBatch[];
   counterInvoices: CounterInvoice[];
   orders: OnlineOrder[];
+  purchaseOrders: PurchaseOrder[];
 }
 
 /**
@@ -180,7 +183,18 @@ export type InventoryAction =
   | { type: 'RECONFIRM_SHOP_STOCK'; shopId: string }
   | { type: 'ISSUE_COUNTER_INVOICE'; payload: IssueCounterInvoicePayload };
 
+export interface PlacePurchaseOrderPayload {
+  shopId: string;
+  distributorId: string;
+  lines: PurchaseOrderLine[];
+}
+
+export type ProcurementAction =
+  | { type: 'PLACE_PURCHASE_ORDER'; payload: PlacePurchaseOrderPayload }
+  | { type: 'MARK_PURCHASE_DELIVERED'; poId: string };
+
 export type AppAction =
+  | ProcurementAction
   | NavigationAction
   | StorefrontAction
   | OrderAction

@@ -1,6 +1,7 @@
 import { inventoryReducer } from './handlers/inventory';
 import { navigationReducer } from './handlers/navigation';
 import { ordersReducer } from './handlers/orders';
+import { procurementReducer } from './handlers/procurement';
 import { shopsReducer } from './handlers/shops';
 import { storefrontReducer } from './handlers/storefront';
 import type {
@@ -9,6 +10,7 @@ import type {
   InventoryAction,
   NavigationAction,
   OrderAction,
+  ProcurementAction,
   ShopAction,
   StorefrontAction,
 } from './types';
@@ -49,6 +51,10 @@ export function appReducer(state: AppState, action: AppAction): AppState {
     case 'SET_SHOP_VERIFICATION_STATUS':
     case 'UPDATE_SHOP_PROFILE':
       return shopsReducer(state, action as ShopAction);
+
+    case 'PLACE_PURCHASE_ORDER':
+    case 'MARK_PURCHASE_DELIVERED':
+      return procurementReducer(state, action as ProcurementAction);
 
     case 'RECEIVE_STOCK_BATCH':
     case 'RECONFIRM_SHOP_STOCK':

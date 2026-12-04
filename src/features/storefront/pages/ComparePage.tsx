@@ -8,6 +8,7 @@ import {
   MapPin,
   Package,
   Pill,
+  Siren,
   Store,
   Truck,
 } from 'lucide-react';
@@ -24,6 +25,7 @@ export function ComparePage() {
   const { state } = useApp();
   const actions = useAppActions();
   const [showUnavailable, setShowUnavailable] = useState(false);
+  const [requested, setRequested] = useState(false);
   const variant = selectVariant(state);
   const comparison = selectComparison(state);
   const area = selectArea(state);
@@ -84,6 +86,13 @@ export function ComparePage() {
               icon={Store}
               title="No pharmacy can fill this right now"
               description="Try a smaller quantity, another area, or turn off the free-delivery filter."
+              action={
+                requested ? (
+                  <span className="badge badge-success">Request sent to {ineligible.length} nearby pharmacies — you’ll be notified when one confirms</span>
+                ) : (
+                  <Button variant="accent" icon={Siren} onClick={() => setRequested(true)}>Urgent: ask nearby pharmacies</Button>
+                )
+              }
             />
           </Card>
         )}

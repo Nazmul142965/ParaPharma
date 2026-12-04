@@ -1,5 +1,6 @@
 import '../styles/tokens.css';
 import '../styles/app.css';
+import { AdminApp } from '../features/admin/AdminApp';
 import { PharmacyApp } from '../features/portal/PharmacyApp';
 import { CustomerApp } from '../features/storefront/CustomerApp';
 import { Toast } from '../shared/ui';
@@ -10,11 +11,11 @@ export function AppContent() {
   const route = useRoute();
   const { state } = useApp();
   const actions = useAppActions();
-  const isPharmacy = route.segments[0] === 'pharmacy';
+  const area = route.segments[0];
 
   return (
     <>
-      {isPharmacy ? <PharmacyApp route={route} /> : <CustomerApp route={route} />}
+      {area === 'pharmacy' ? <PharmacyApp route={route} /> : area === 'admin' ? <AdminApp route={route} /> : <CustomerApp route={route} />}
       {state.lastError && <Toast message={state.lastError} onClose={actions.clearError} />}
     </>
   );

@@ -92,3 +92,38 @@ export function selectShopInventory(s: AppState, shopId: string): InventoryRow[]
     .filter((r): r is InventoryRow => r !== null)
     .sort((a, b) => a.variant.displayName.localeCompare(b.variant.displayName));
 }
+
+/* ---------- Revenue (pharmacy) ---------- */
+
+export interface SaleLine {
+  variantId: string;
+  units: number;
+  amountBdt: number;
+  at: string;
+  channel: 'counter' | 'online';
+}
+
+/** Every invoiced sale for a shop: counter invoices + invoiced online orders. */
+export function selectShopSales(s: AppState, shopId: string): SaleLine[] {
+  const counter = s.counterInvoices
+    .filter((i) => i.shopId === shopId)
+    .map((i) => ({ variantId: i.variantId, units: i.totalUnits, amountBdt: i.totalAmountBdt, at: i.issuedAt, channel: 'counter' as const }));
+  const online = s.orders
+    .filter((o) => o.shopId === shopId && o.invoiceNumber)
+    .map((o) => ({
+      variantId: o.variantId,
+      units: o.totalUnits,
+      amountBdt: o.itemSubtotalBdt,
+      at: o.statusHistory.find((h) => h.status === 'invoice_issued')?.timestamp ?? o.updatedAt,
+      channel: 'online' as const,
+    }));
+  return [...counter, ...online].sort((a, b) => b.at.localeCompare(a.at));
+}
+
+/** Average purchase cost per unit for a variant at a shop (0 if unknown). */
+export function selectAvgUnitCost(s: AppState, shopId: string, variantId: string): number {
+  const batches = s.batches.filter((b) => b.shopId === shopId && b.variantId === variantId);
+  const units = batches.reduce((n, b) => n + b.totalUnits, 0);
+  if (units === 0) return 0;
+  return batches.reduce((n, b) => n + b.purchaseCostPerUnitBdt * b.totalUnits, 0) / units;
+}

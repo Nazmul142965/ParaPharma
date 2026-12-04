@@ -2,6 +2,7 @@ import { MapPin, Package, Pill, Search, Store } from 'lucide-react';
 import { navigate, paths, type Route } from '../../app/router';
 import { DHAKA_AREAS } from '../../data/shops';
 import { useApp, useAppActions } from '../../state';
+import { ChatAssistant } from './components/ChatAssistant';
 import { CheckoutPage } from './pages/CheckoutPage';
 import { ComparePage } from './pages/ComparePage';
 import { HomePage } from './pages/HomePage';
@@ -87,6 +88,7 @@ export function CustomerApp({ route }: { route: Route }) {
           Reset demo data
         </button>
       </footer>
+      <ChatAssistant />
     </div>
   );
 }

@@ -28,5 +28,6 @@ export function createInitialState(nowMs: number = Date.now()): AppState {
     batches: seed.batches,
     counterInvoices: seed.counterInvoices,
     orders: seed.orders,
+    purchaseOrders: [],
   };
 }

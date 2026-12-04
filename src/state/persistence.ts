@@ -58,7 +58,8 @@ export function loadState(): AppState {
     if (raw) {
       const parsed: unknown = JSON.parse(raw);
       if (isValidPersistedState(parsed)) {
-        return parsed;
+        // Older saves predate purchase orders.
+        return { ...parsed, purchaseOrders: parsed.purchaseOrders ?? [] };
       }
     }
   } catch {

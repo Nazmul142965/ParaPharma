@@ -293,6 +293,7 @@ describe('Inventory conversion, pricing, exclusions, comparison & reducer atomic
     const dhanmondi = getAreaById('area-dhanmondi');
 
     // 1. Counter invoice for Shop B's last pack removes Shop B for 1 pack
+    const invoicesBefore = state.counterInvoices.length;
     state = appReducer(state, {
       type: 'ISSUE_COUNTER_INVOICE',
       payload: {
@@ -304,7 +305,7 @@ describe('Inventory conversion, pricing, exclusions, comparison & reducer atomic
       },
     });
     expect(state.lastError).toBeNull();
-    expect(state.counterInvoices).toHaveLength(1);
+    expect(state.counterInvoices).toHaveLength(invoicesBefore + 1);
     expect(state.counterInvoices[0].totalUnits).toBe(100);
     expect(state.counterInvoices[0].totalAmountBdt).toBe(115);
 

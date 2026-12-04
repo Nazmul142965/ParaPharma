@@ -7,6 +7,7 @@ import { isExcludedProduct } from '../../../domain/rules';
 import { describeQuantity, unitTypeLabel } from '../../../shared/lib/labels';
 import { Alert, Badge, Button, Card, CardHeader, Choice, EmptyState, PageHeader, QuantityStepper, Segmented } from '../../../shared/ui';
 import { useApp, useAppActions } from '../../../state';
+import { MedicineGuide } from '../components/MedicineGuide';
 
 export function MedicinePage({ productId }: { productId: string }) {
   const { state } = useApp();
@@ -100,6 +101,8 @@ export function MedicinePage({ productId }: { productId: string }) {
               </div>
             </div>
           </Card>
+
+          <MedicineGuide product={product} />
         </div>
 
         <Card className="aside-sticky">
